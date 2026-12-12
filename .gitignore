@@ -1,0 +1,7 @@
+# Secret API key file - never commit this
+config.js
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/

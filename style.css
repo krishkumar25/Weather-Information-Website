@@ -1,0 +1,307 @@
+/* =========================================================
+   Weather Information Website - style.css
+   ========================================================= */
+
+/* ---------- 1. Reset and basic setup ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* width includes padding and border */
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  color: #ffffff;
+  /* Beautiful gradient background */
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 45%, #6dd5ed 100%);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* Used by JavaScript to show/hide elements */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- 2. Main container ---------- */
+.app {
+  width: 100%;
+  max-width: 480px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.app-header h1 span {
+  color: #ffd86b;   /* yellow accent */
+}
+
+.app-header p {
+  margin-top: 6px;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+/* ---------- 3. Search bar ---------- */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;                       /* lets the input shrink on small phones */
+  padding: 14px 18px;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  outline: none;
+  color: #1e3c72;
+  background: rgba(255, 255, 255, 0.95);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-bar input:focus {
+  border-color: #ffd86b;
+  box-shadow: 0 0 0 4px rgba(255, 216, 107, 0.3);
+}
+
+.search-bar button {
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e3c72;
+  background: #ffd86b;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+
+.search-bar button:hover {
+  background: #ffcb3d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.search-bar button:active {
+  transform: translateY(0);
+}
+
+.search-bar button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- 4. Loading spinner ---------- */
+.loader {
+  text-align: center;
+  padding: 30px 0;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffd86b;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 5. Error message ---------- */
+.error-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  background: rgba(220, 53, 69, 0.85);
+  border-left: 5px solid #ffd86b;
+  border-radius: 12px;
+  animation: fadeUp 0.4s ease;
+}
+
+.error-icon {
+  font-size: 1.6rem;
+}
+
+/* ---------- 6. Weather card ---------- */
+.weather-card {
+  padding: 28px 24px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  animation: fadeUp 0.5s ease;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.weather-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Section 1: location */
+.location {
+  text-align: center;
+}
+
+.location h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.location p {
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+/* Section 2: icon + temperature + condition */
+.main-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+
+.main-info img {
+  width: 120px;
+  height: 120px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  transition: transform 0.3s;
+}
+
+.main-info img:hover {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.temperature {
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.temperature sup {
+  font-size: 1.5rem;
+  font-weight: 400;
+  vertical-align: top;
+  position: relative;
+  top: 6px;
+}
+
+.condition {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  text-transform: capitalize;
+  opacity: 0.95;
+}
+
+/* Section 3: detail boxes */
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.detail-box {
+  text-align: center;
+  padding: 16px 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.detail-box:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.detail-icon {
+  font-size: 1.6rem;
+}
+
+.detail-value {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.detail-label {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* ---------- 7. Footer ---------- */
+.app-footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.app-footer a {
+  color: #ffd86b;
+}
+
+/* ---------- 8. Responsive design ---------- */
+
+/* Tablet and desktop: slightly bigger card */
+@media (min-width: 768px) {
+  body {
+    align-items: center;
+  }
+  .app {
+    max-width: 520px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+  .search-bar button {
+    padding: 14px 18px;
+  }
+  .main-info img {
+    width: 90px;
+    height: 90px;
+  }
+  .temperature {
+    font-size: 3rem;
+  }
+  .details {
+    gap: 8px;
+  }
+  .detail-value {
+    font-size: 1rem;
+  }
+}

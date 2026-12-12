@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Search any city and see its current weather: temperature, condition, humidity and wind speed." />
+  <title>Weather Information Website</title>
+
+  <!-- All our styling lives in style.css -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+
+    <!-- ===== Page heading ===== -->
+    <header class="app-header">
+      <h1>Weather<span>Now</span></h1>
+      <p>Search any city to see its current weather</p>
+    </header>
+
+    <!-- ===== Search bar ===== -->
+    <form id="search-form" class="search-bar" novalidate>
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Enter city name (e.g. Delhi)"
+        aria-label="City name"
+        autocomplete="off"
+      />
+      <button type="submit" id="search-btn">Search</button>
+    </form>
+
+    <!-- ===== Loading spinner (hidden until we fetch data) ===== -->
+    <div id="loader" class="loader hidden" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p>Fetching weather...</p>
+    </div>
+
+    <!-- ===== Error message (hidden until something goes wrong) ===== -->
+    <div id="error-box" class="error-box hidden" role="alert">
+      <span class="error-icon">&#9888;</span>
+      <p id="error-text"></p>
+    </div>
+
+    <!-- ===== Weather card (hidden until data arrives) ===== -->
+    <section id="weather-card" class="weather-card hidden" aria-live="polite">
+
+      <!-- Section 1: city + country -->
+      <div class="location">
+        <h2 id="city-name">City</h2>
+        <p id="country-name">Country</p>
+      </div>
+
+      <!-- Section 2: icon, temperature, condition -->
+      <div class="main-info">
+        <img id="weather-icon" src="" alt="Weather icon" />
+        <div>
+          <p class="temperature"><span id="temperature">--</span><sup>&deg;C</sup></p>
+          <p id="condition" class="condition">--</p>
+        </div>
+      </div>
+
+      <!-- Section 3: extra details -->
+      <div class="details">
+        <div class="detail-box">
+          <span class="detail-icon">&#127777;</span>
+          <p class="detail-value" id="feels-like">--</p>
+          <p class="detail-label">Feels Like</p>
+        </div>
+        <div class="detail-box">
+          <span class="detail-icon">&#128167;</span>
+          <p class="detail-value" id="humidity">--</p>
+          <p class="detail-label">Humidity</p>
+        </div>
+        <div class="detail-box">
+          <span class="detail-icon">&#127788;</span>
+          <p class="detail-value" id="wind-speed">--</p>
+          <p class="detail-label">Wind Speed</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      Weather data from <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a>
+    </footer>
+  </main>
+
+  <!-- JavaScript is loaded at the end so the page elements already exist -->
+  <script src="script.js"></script>
+</body>
+</html>
